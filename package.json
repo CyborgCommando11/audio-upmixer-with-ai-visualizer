@@ -1,0 +1,13 @@
+{
+  "name": "audio-upmixer",
+  "version": "1.0.0",
+  "description": "Web app for converting audio to lossless 7.1 surround sound",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "dev": "python3 -m http.server 8000"
+  },
+  "keywords": ["audio", "upmix", "surround", "flac", "lossless"],
+  "author": "Audio Upmixer",
+  "license": "MIT"
+}

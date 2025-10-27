@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Upmixer - Lossless 7.1 Surround Sound</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎵 Audio Upmixer</h1>
+            <p>Convert your audio to lossless 7.1 surround sound with enhanced bitrate</p>
+        </header>
+
+        <main class="main-content">
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📁</div>
+                    <h3>Drop your audio file here</h3>
+                    <p>or <span class="browse-link">browse to select</span></p>
+                    <input type="file" id="fileInput" accept="audio/*" hidden>
+                    <div class="supported-formats">
+                        <small>Supports: MP3, WAV, FLAC, AAC, OGG, M4A</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="file-info" id="fileInfo" style="display: none;">
+                <div class="file-details">
+                    <h4>Selected File</h4>
+                    <div class="file-name" id="fileName"></div>
+                    <div class="file-size" id="fileSize"></div>
+                    <div class="file-duration" id="fileDuration"></div>
+                </div>
+            </div>
+
+            <div class="processing-section" id="processingSection" style="display: none;">
+                <div class="processing-controls">
+                    <h4>Processing Options</h4>
+                    <div class="options-grid">
+                        <div class="option-group">
+                            <label for="bitrate">Target Bitrate (kbps)</label>
+                            <select id="bitrate">
+                                <option value="1411">1411 (CD Quality)</option>
+                                <option value="2822">2822 (High Quality)</option>
+                                <option value="5644">5644 (Studio Quality)</option>
+                                <option value="11289">11289 (Master Quality)</option>
+                            </select>
+                        </div>
+                        <div class="option-group">
+                            <label for="sampleRate">Sample Rate (Hz)</label>
+                            <select id="sampleRate">
+                                <option value="44100">44.1 kHz</option>
+                                <option value="48000">48 kHz</option>
+                                <option value="96000">96 kHz</option>
+                                <option value="192000">192 kHz</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="process-btn" id="processBtn">🚀 Process Audio</button>
+                </div>
+            </div>
+
+            <div class="progress-section" id="progressSection" style="display: none;">
+                <div class="progress-container">
+                    <h4>Processing Audio...</h4>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text" id="progressText">0%</div>
+                    <div class="processing-steps">
+                        <div class="step" id="step1">📥 Loading audio</div>
+                        <div class="step" id="step2">🔄 Converting format</div>
+                        <div class="step" id="step3">🎵 Upmixing to 7.1</div>
+                        <div class="step" id="step4">💾 Compressing lossless</div>
+                        <div class="step" id="step5">✅ Finalizing</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="visualizer-section" id="visualizerSection" style="display: none;">
+                <div class="visualizer-container">
+                    <h4>🎵 AI-Enhanced Audio Visualizer</h4>
+                    <div class="visualizer-controls">
+                        <button class="viz-btn" id="playBtn">▶️ Play</button>
+                        <button class="viz-btn" id="pauseBtn">⏸️ Pause</button>
+                        <button class="viz-btn" id="stopBtn">⏹️ Stop</button>
+                        <select id="visualizerType" class="viz-select">
+                            <option value="waveform">🌊 Waveform</option>
+                            <option value="frequency">📊 Frequency Bars</option>
+                            <option value="circular">⭕ Circular</option>
+                            <option value="particles">✨ Particles</option>
+                            <option value="spectrum">🌈 Spectrum</option>
+                        </select>
+                    </div>
+                    <div class="visualizer-canvas-container">
+                        <canvas id="visualizerCanvas" width="800" height="400"></canvas>
+                        <div class="visualizer-info">
+                            <div class="viz-info-item">
+                                <span class="label">Channel:</span>
+                                <span class="value" id="currentChannel">All Channels</span>
+                            </div>
+                            <div class="viz-info-item">
+                                <span class="label">Frequency:</span>
+                                <span class="value" id="currentFreq">0 Hz</span>
+                            </div>
+                            <div class="viz-info-item">
+                                <span class="label">Amplitude:</span>
+                                <span class="value" id="currentAmp">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-section" id="resultSection" style="display: none;">
+                <div class="result-content">
+                    <h4>✅ Processing Complete!</h4>
+                    <div class="result-info">
+                        <div class="result-item">
+                            <span class="label">Original Format:</span>
+                            <span class="value" id="originalFormat"></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">New Format:</span>
+                            <span class="value">WAV 7.1 Surround</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">Bitrate:</span>
+                            <span class="value" id="finalBitrate"></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">File Size:</span>
+                            <span class="value" id="finalSize"></span>
+                        </div>
+                    </div>
+                    <div class="result-actions">
+                        <button class="download-btn" id="downloadBtn">📥 Download Processed Audio</button>
+                        <button class="visualize-btn" id="visualizeBtn">🎵 Open Visualizer</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+            <div class="loading-content">
+                <div class="loading-spinner"></div>
+                <p>Loading audio processing engine...</p>
+                <small id="loadingStatus">Initializing...</small>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Powered by Web Audio API & WebAssembly</p>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
